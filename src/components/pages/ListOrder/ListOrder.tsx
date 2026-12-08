@@ -1,0 +1,86 @@
+import { useEffect, useState } from "react";
+import { getOrders, updateOrder } from "../../../services/order.service";
+import styles from "./ListOrder.module.css";
+import { Link, useNavigate } from "react-router-dom";
+import Button from "../../ui/Button";
+import type { IOrder } from "../../../types/order";
+import { removeLocalStorage } from "../../../utils/storage";
+
+const ListOrder=()=>{
+    const [orders, setOrders]=useState([]);
+    const [refetchOrder, setRefectchOrder]=useState(true);
+
+    useEffect(()=>{
+        if(refetchOrder){
+            const fetchOrders=async()=>{
+                const result=await getOrders();                  
+                setOrders(result.data);                                                
+            }
+            fetchOrders();
+            setRefectchOrder(false);            
+        }
+    }, [refetchOrder]);
+
+    const handleCompleteOrder=async(id:string)=>{
+        await updateOrder(id,{status:'COMPLETED'}).then(()=>{
+            setRefectchOrder(true);
+        })
+    }
+
+    const navigate=useNavigate();
+
+    const handleLogOut=()=>{
+        removeLocalStorage('auth');
+        return navigate('/login')
+    }
+
+    return(
+        <main className={styles.orders}>
+            <section className={styles.header}>
+                <h1 className={styles.title}>Order List</h1>
+                <div className={styles.button}>
+                    <Link to="/create">
+                        <Button>Create Order</Button>
+                    </Link>
+                    <Button color='secondary' onClick={handleLogOut}>Logout</Button>
+                </div>
+            </section>
+            <section>
+                <table border={1} className={styles.table} cellSpacing={0} cellPadding={10}
+                >
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Customer Name</th>
+                            <th>Table</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {orders.map((order:IOrder, index:number)=>(                            
+                            <tr key={order.id}>
+                                <td>{index+1}</td>
+                                <td>{order.customer_name}</td>
+                                <td>{order.table_number}</td>
+                                <td>{order.total}</td>
+                                <td>{order.status}</td>
+                                <td className={styles.action}>
+                                    <Link to={`/orders/${order.id}`}>
+                                        <Button>Detail</Button>
+                                    </Link>
+                                    {order.status === 'PROCESSING' && (
+                                        <Button onClick={()=>handleCompleteOrder(order.id)}>COMPLETED</Button>
+                                    )}
+                                </td>
+                            </tr>
+                    ))}
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    )
+}
+
+export default ListOrder;
