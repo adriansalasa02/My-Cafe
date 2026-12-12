@@ -83,7 +83,8 @@ const CreateOrder=()=>{
                     {menus.map((item:IMenu)=>(
                         <div className={styles.item} key={item.id}>
                             <img src={item.image_url} alt={item.name} className={styles.image} />
-                            <h2>{item.name}</h2>
+                            <h2>{item.name}</h2>                            
+                            <h5>{item.description}</h5>
                             <div className={styles.bottom}>
                                 <p className={styles.price}>${item.price}</p>
                                 <Button onClick={()=>handleAddToCart('increment',`${item.id}`,`${item.name}`)}>Add to Cart</Button>

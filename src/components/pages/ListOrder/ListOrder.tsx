@@ -33,11 +33,12 @@ const ListOrder=()=>{
         removeLocalStorage('auth');
         return navigate('/login')
     }
+        
 
     return(
-        <main className={styles.orders}>
+        <main className={styles.orders}>            
             <section className={styles.header}>
-                <h1 className={styles.title}>Order List</h1>
+                <h1 className={styles.title}>Order List</h1>                
                 <div className={styles.button}>
                     <Link to="/create">
                         <Button>Create Order</Button>

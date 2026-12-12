@@ -11,7 +11,7 @@ const ProtectedRoute=(props:PropTypes)=> {
     const auth=localStorage.getItem('auth');
     // console.log(localStorage.getItem('auth'));    
     const currentRoute=useLocation().pathname;
-        
+      
     if(!auth && currentRoute !=='/login'){
         return <Navigate to="/login" replace />
     }
@@ -19,7 +19,7 @@ const ProtectedRoute=(props:PropTypes)=> {
     if(auth && currentRoute ==='/login'){
         return <Navigate to="/orders" replace />
     }
-
+    
     return <>{children}</>
 }
 

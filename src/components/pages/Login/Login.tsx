@@ -26,10 +26,11 @@ const Login=()=>{
                 <form className={styles.form} onSubmit={handleLogin}>
                     <Input label='Email' name='email' id='email' type='email' placeholder='Insert Your Email' required></Input>
                     <Input label='Password' name='password' id='password' type='password' placeholder='Insert Your Password' required></Input>
-                    <Button type='submit'>Login</Button>
+                    <Button type="submit">Login</Button>
                 </form>
             </div>
         </main>
+
 
     )
 }

@@ -9,7 +9,7 @@ import CreateOrder from "../components/pages/CreateOrder";
 const routes:RouteObject[]=[
     {
         path:'/',
-        element: <Home />
+        element: <Home />        
     },
     {
         path:'/login',

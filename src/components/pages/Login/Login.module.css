@@ -3,7 +3,12 @@
     justify-content: center;
     align-items: center;
     height: 100vh;
-    padding: 20px;    
+    padding: 20px;      
+
+    background-image: url("/src/assets/Coffee3.jpg");    
+    background-size: cover;    
+    background-repeat: no-repeat;    
+    
 }
 
 .card{
