@@ -2,7 +2,7 @@ import styles from './Button.module.css'
 
 interface PropTypes{
     type?:'button'|'submit'|'reset';
-    children:'string';
+    children:string;
     onClick?:()=> void;
     className?:'string';
     color?:'primary'|'secondary'

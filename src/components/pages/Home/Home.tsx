@@ -7,11 +7,11 @@ const auth=localStorage.getItem('auth');
     return(
         <main className={styles.home}>
             <h1>Welcome to My-Cafe</h1>
-            {auth ? 
+             {auth ? 
                 <Link to="/orders">
                     <Button>Lets Order..!</Button>
                 </Link>
-                :
+                : 
                 <Link to="/login">
                     <Button>Login</Button>
                 </Link>

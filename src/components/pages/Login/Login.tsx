@@ -1,9 +1,10 @@
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { login } from '../../../services/auth.service';
 import { setLocalStorage } from '../../../utils/storage';
 import Button from '../../ui/Button';
 import Input from '../../ui/Input';
 import styles from './Login.module.css'
+import type { SubmitEvent } from 'react';
 
 const Login=()=>{
     const navigate=useNavigate();

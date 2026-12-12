@@ -1,5 +1,5 @@
 import { useEffect, useState, type SubmitEvent } from "react"
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import type { ICart, IMenu } from "../../../types/order";
 import { getMenus } from "../../../services/menu.service";
 import styles from './CreateOrder.module.css'

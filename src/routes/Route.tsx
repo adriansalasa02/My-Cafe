@@ -8,7 +8,7 @@ import CreateOrder from "../components/pages/CreateOrder";
 
 const routes:RouteObject[]=[
     {
-        path:'/',
+        path:'/My-Cafe',
         element: <Home />        
     },
     {
