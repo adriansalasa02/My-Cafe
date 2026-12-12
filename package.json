@@ -1,5 +1,4 @@
-{
-  "homepage": "https://adriansalasa02.github.io/My-Cafe",
+{  
   "name": "adrians-website",
   "private": true,
   "version": "0.0.0",
@@ -10,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.104.1",
